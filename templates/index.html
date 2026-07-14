@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Feedback Sentiment Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Customer Feedback Sentiment Analysis</h1>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="feedback"
+                rows="8"
+                placeholder="Enter customer feedback here..."
+                required>{{ feedback if feedback else '' }}</textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Analyze Sentiment
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>Prediction</h2>
+
+            <h3>{{ prediction }}</h3>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
